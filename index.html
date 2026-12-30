@@ -616,7 +616,175 @@
     font-family: var(--sans);
   }
 
+  /* Subtle top progress bar (sharp, composite-only scaleX) */
+  .progress-track {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: #1A1A1A;
+    z-index: 55;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--purple);
+    transform-origin: left center;
+    transform: scaleX(0.1);
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Builder Center motion system — crisp, flat, composite-only */
+  @keyframes bcFadeUp {
+    from { opacity: 0; transform: translate3d(0, 12px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes bcFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes bcDrawX {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+  @keyframes bcArrowIn {
+    from { opacity: 0; transform: translate3d(-6px, 0, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes bcSlideEnter {
+    from { opacity: 0; transform: translate3d(0, 8px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes bcSmileDraw {
+    from { opacity: 0; transform: translate3d(-8px, 0, 0) scaleX(0.92); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0) scaleX(1); }
+  }
+
+  .slide.active {
+    animation: bcSlideEnter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Header & divider choreography */
+  .slide.active .s1-top,
+  .slide.active .slide-top {
+    animation: bcFadeUp 340ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+  }
+  .slide.active .slide-title {
+    animation: bcFadeUp 380ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+  }
+  .slide.active .slide-sublead {
+    animation: bcFadeUp 360ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+  }
+  .slide.active .hairline {
+    transform-origin: left center;
+    animation: bcDrawX 460ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+  }
+
+  /* Slide 1 hero choreography */
+  .slide.active .tag-row {
+    animation: bcFadeUp 340ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+  }
+  .slide.active .s1-hero-aws {
+    animation: bcFadeUp 400ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+  }
+  .slide.active .s1-hero-aws .aws-smile {
+    transform-origin: left center;
+    animation: bcSmileDraw 460ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
+  }
+  .slide.active .s1-hero-title {
+    animation: bcFadeUp 420ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+  }
+  .slide.active .s1-subtitle {
+    animation: bcFadeUp 380ms cubic-bezier(0.22, 1, 0.36, 1) 270ms both;
+  }
+  .slide.active .s1-oneliner {
+    animation: bcFadeUp 360ms cubic-bezier(0.22, 1, 0.36, 1) 330ms both;
+  }
+  .slide.active .speaker-frame {
+    animation: bcFadeUp 460ms cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
+  }
+  .slide.active .s1-footer {
+    animation: bcFadeIn 420ms ease 360ms both;
+  }
+
+  /* Staggered cards, list rows, ladder steps, chain blocks & arrows */
+  .slide.active .row-4 > *,
+  .slide.active .row-3 > *,
+  .slide.active .row-3-tight > *,
+  .slide.active .ladder > *,
+  .slide.active .flow-row > *,
+  .slide.active .chain-row > * {
+    animation: bcFadeUp 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .slide.active .row-4 > .arrow,
+  .slide.active .row-3-tight > .arrow,
+  .slide.active .ladder > .arrow,
+  .slide.active .flow-row > .arrow,
+  .slide.active .chain-row > .arrow {
+    animation-name: bcArrowIn;
+  }
+  .slide.active .row-4 > :nth-child(1), .slide.active .row-3 > :nth-child(1), .slide.active .row-3-tight > :nth-child(1), .slide.active .ladder > :nth-child(1), .slide.active .flow-row > :nth-child(1), .slide.active .chain-row > :nth-child(1) { animation-delay: 140ms; }
+  .slide.active .row-4 > :nth-child(2), .slide.active .row-3 > :nth-child(2), .slide.active .row-3-tight > :nth-child(2), .slide.active .ladder > :nth-child(2), .slide.active .flow-row > :nth-child(2), .slide.active .chain-row > :nth-child(2) { animation-delay: 195ms; }
+  .slide.active .row-4 > :nth-child(3), .slide.active .row-3 > :nth-child(3), .slide.active .row-3-tight > :nth-child(3), .slide.active .ladder > :nth-child(3), .slide.active .flow-row > :nth-child(3), .slide.active .chain-row > :nth-child(3) { animation-delay: 250ms; }
+  .slide.active .row-4 > :nth-child(4), .slide.active .row-3-tight > :nth-child(4), .slide.active .ladder > :nth-child(4), .slide.active .flow-row > :nth-child(4), .slide.active .chain-row > :nth-child(4) { animation-delay: 305ms; }
+  .slide.active .row-4 > :nth-child(5), .slide.active .row-3-tight > :nth-child(5), .slide.active .ladder > :nth-child(5), .slide.active .flow-row > :nth-child(5), .slide.active .chain-row > :nth-child(5) { animation-delay: 360ms; }
+  .slide.active .row-4 > :nth-child(6), .slide.active .ladder > :nth-child(6), .slide.active .flow-row > :nth-child(6), .slide.active .chain-row > :nth-child(6) { animation-delay: 415ms; }
+  .slide.active .row-4 > :nth-child(7), .slide.active .ladder > :nth-child(7), .slide.active .chain-row > :nth-child(7) { animation-delay: 470ms; }
+  .slide.active .ladder > :nth-child(8), .slide.active .chain-row > :nth-child(8) { animation-delay: 525ms; }
+  .slide.active .ladder > :nth-child(9), .slide.active .chain-row > :nth-child(9) { animation-delay: 580ms; }
+
+  .slide.active .list-row:nth-child(1), .slide.active .n-line:nth-child(1) { animation: bcFadeUp 360ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both; }
+  .slide.active .list-row:nth-child(2), .slide.active .n-line:nth-child(2) { animation: bcFadeUp 360ms cubic-bezier(0.22, 1, 0.36, 1) 230ms both; }
+  .slide.active .list-row:nth-child(3), .slide.active .n-line:nth-child(3) { animation: bcFadeUp 360ms cubic-bezier(0.22, 1, 0.36, 1) 310ms both; }
+
+  .slide.active .plan-col:nth-child(1) .plan-row:nth-child(1) { animation: bcFadeUp 320ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both; }
+  .slide.active .plan-col:nth-child(1) .plan-row:nth-child(2) { animation: bcFadeUp 320ms cubic-bezier(0.22, 1, 0.36, 1) 190ms both; }
+  .slide.active .plan-col:nth-child(1) .plan-row:nth-child(3) { animation: bcFadeUp 320ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both; }
+  .slide.active .plan-col:nth-child(1) .plan-row:nth-child(4) { animation: bcFadeUp 320ms cubic-bezier(0.22, 1, 0.36, 1) 290ms both; }
+  .slide.active .plan-col:nth-child(2) .plan-row:nth-child(1) { animation: bcFadeUp 320ms cubic-bezier(0.22, 1, 0.36, 1) 330ms both; }
+  .slide.active .plan-col:nth-child(2) .plan-row:nth-child(2) { animation: bcFadeUp 320ms cubic-bezier(0.22, 1, 0.36, 1) 380ms both; }
+  .slide.active .plan-col:nth-child(2) .plan-row:nth-child(3) { animation: bcFadeUp 320ms cubic-bezier(0.22, 1, 0.36, 1) 430ms both; }
+  .slide.active .plan-col:nth-child(2) .plan-row:nth-child(4) { animation: bcFadeUp 320ms cubic-bezier(0.22, 1, 0.36, 1) 480ms both; }
+
+  .slide.active .callout-bar,
+  .slide.active .compare-box,
+  .slide.active .proof-strip,
+  .slide.active .navy-banner {
+    animation: bcFadeUp 380ms cubic-bezier(0.22, 1, 0.36, 1) 400ms both;
+  }
+  .slide.active .links-block {
+    animation: bcFadeUp 340ms cubic-bezier(0.22, 1, 0.36, 1) 340ms both;
+  }
+  .slide.active .hashtags {
+    animation: bcFadeIn 340ms ease 460ms both;
+  }
+  .slide.active .qa-card { animation: bcFadeUp 380ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both; }
+  .slide.active .connect-speaker { animation: bcFadeUp 360ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both; }
+  .slide.active .qr-card:nth-child(1) { animation: bcFadeUp 400ms cubic-bezier(0.22, 1, 0.36, 1) 220ms both; }
+  .slide.active .qr-card:nth-child(2) { animation: bcFadeUp 400ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both; }
+
+  /* Subtle flat hover states */
+  .card, .mini-box, .step-card, .chain-box, .flow-box, .qr-card {
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+  .card:hover, .mini-box:hover, .step-card:hover, .chain-box:hover, .flow-box:hover, .qr-card:hover {
+    border-color: var(--purple);
+    background: var(--surface-alt);
+  }
+  .navy-btn {
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+  .navy-btn:hover {
+    background: var(--purple);
+    color: var(--white);
+  }
+
   /* Print to 16:9 PDF */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
   @page { size: 1280px 720px; margin: 0; }
   @media print {
     html, body { width: 1280px; height: auto; overflow: visible; background: #0A0A0A; }
@@ -628,12 +796,15 @@
       page-break-after: always;
       break-after: page;
       border: none;
+      animation: none !important;
     }
-    .controls, .notes-drawer { display: none !important; }
+    .slide * { animation: none !important; }
+    .controls, .notes-drawer, .progress-track { display: none !important; }
   }
 </style>
 </head>
 <body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
   <div class="stage">
     <div class="deck-scaler" id="deckScaler">
       
@@ -1232,9 +1403,19 @@
 
   function show(idx) {
     current = Math.max(0, Math.min(total - 1, idx));
-    slides.forEach((el, i) => el.classList.toggle('active', i === current));
+    slides.forEach((el, i) => {
+      if (i === current) {
+        el.classList.remove('active');
+        void el.offsetWidth; // replay entrance choreography cleanly
+        el.classList.add('active');
+      } else {
+        el.classList.remove('active');
+      }
+    });
     document.getElementById('cCount').textContent =
       `${String(current + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    document.getElementById('progressFill').style.transform =
+      `scaleX(${(current + 1) / total})`;
     document.getElementById('notesBody').textContent = notes[current] || '';
   }
 

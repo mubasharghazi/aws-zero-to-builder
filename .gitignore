@@ -1,6 +1,13 @@
+# Local / build artifacts (not needed on GitHub Pages)
 _preview/
 _speaker_cutout.png
 __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+build_deck.py
+build_html.py
+AWS_Zero_to_Builder_Mubashar_Ghazi.html
+mubasharghazi-linkdein-qrcode.png
+mubasharghazi-pic-sessionize.png
+whatsapp-channel.png
