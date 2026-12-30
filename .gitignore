@@ -1,0 +1,6 @@
+_preview/
+_speaker_cutout.png
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
